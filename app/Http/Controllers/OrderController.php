@@ -50,14 +50,18 @@ class OrderController extends Controller
     {
         $validated = $request->validate([
             'id' => 'required|uuid',
+            'nama_pemesan' => 'required|string',
+            'nomor_wa' => 'required',
+            'email' => 'required|email',
+            'nama_produk' => 'required',
+            'jumlah' => 'required|integer',
             'status' => 'required|in:baru,diproses,selesai',
         ]);
 
         $order = Order::findOrFail($validated['id']);
-        $order->status = $validated['status'];
-        $order->save();
+        $order->update($validated); // Mengupdate semua kolom yang divalidasi
 
-        return response()->json(['message' => 'Status pesanan berhasil diperbarui!', 'data' => $order]);
+        return response()->json(['message' => 'Data pesanan berhasil diperbarui!', 'data' => $order]);
     }
     public function destroy(Request $request)
     {
